@@ -1,0 +1,127 @@
+/* ==========================================================================
+   NEXUSVERSE - THEME CUSTOMIZATION ENGINE
+   ========================================================================== */
+
+/* 1. Light Mode Theme */
+[data-theme="light"] {
+  --bg-body: #f8fafc;
+  --bg-body-rgb: 248, 250, 252;
+  --bg-surface: #ffffff;
+  --bg-surface-rgb: 255, 255, 255;
+  --bg-surface-raised: #f1f5f9;
+  --bg-surface-overlay: #e2e8f0;
+  --bg-surface-hover: #e2e8f0;
+  --bg-surface-active: #cbd5e1;
+  --bg-card: rgba(255, 255, 255, 0.9);
+  --bg-card-hover: rgba(255, 255, 255, 1);
+  --bg-glass: rgba(255, 255, 255, 0.75);
+  --bg-input: #ffffff;
+  --bg-modal: #ffffff;
+  --bg-dropdown: #ffffff;
+
+  --border-color: rgba(0, 0, 0, 0.1);
+  --border-color-hover: rgba(0, 0, 0, 0.2);
+  --border-glass: rgba(0, 0, 0, 0.08);
+  --border-subtle: rgba(0, 0, 0, 0.05);
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-disabled: #94a3b8;
+  --text-inverse: #ffffff;
+
+  color-scheme: light;
+}
+
+/* 2. Cyberpunk Neon Theme */
+[data-theme="cyberpunk"] {
+  --color-primary: #facc15;
+  --color-primary-hover: #eab308;
+  --color-primary-300: #fde047;
+  --color-primary-light: rgba(250, 204, 21, 0.15);
+  --color-primary-glow: rgba(250, 204, 21, 0.5);
+
+  --color-secondary: #06b6d4;
+  --color-secondary-hover: #0891b2;
+
+  --bg-body: #050508;
+  --bg-surface: #0a0c16;
+  --bg-surface-raised: #121422;
+  --bg-card: rgba(10, 12, 22, 0.85);
+
+  --border-color: rgba(250, 204, 21, 0.2);
+  --border-color-hover: rgba(250, 204, 21, 0.5);
+  --border-glass-bright: rgba(6, 182, 212, 0.4);
+
+  --text-primary: #ffffff;
+  --text-gradient: linear-gradient(135deg, #facc15 0%, #06b6d4 50%, #ec4899 100%);
+}
+
+/* 3. Synthwave Purple Theme */
+[data-theme="purple"] {
+  --color-primary: #a855f7;
+  --color-primary-hover: #9333ea;
+  --color-primary-300: #c084fc;
+  --color-primary-light: rgba(168, 85, 247, 0.15);
+  --color-primary-glow: rgba(168, 85, 247, 0.5);
+
+  --bg-body: #0a0614;
+  --bg-surface: #130a24;
+  --bg-surface-raised: #1f1138;
+  --bg-card: rgba(19, 10, 36, 0.85);
+
+  --border-color: rgba(168, 85, 247, 0.2);
+  --border-color-hover: rgba(168, 85, 247, 0.5);
+}
+
+/* 4. Emerald Matrix Green Theme */
+[data-theme="green"] {
+  --color-primary: #10b981;
+  --color-primary-hover: #059669;
+  --color-primary-300: #34d399;
+  --color-primary-light: rgba(16, 185, 129, 0.15);
+  --color-primary-glow: rgba(16, 185, 129, 0.5);
+
+  --bg-body: #040d09;
+  --bg-surface: #071911;
+  --bg-surface-raised: #0d281c;
+  --bg-card: rgba(7, 25, 17, 0.85);
+
+  --border-color: rgba(16, 185, 129, 0.2);
+  --border-color-hover: rgba(16, 185, 129, 0.5);
+}
+
+/* 5. High Contrast Accessibility Mode */
+[data-theme="contrast"] {
+  --bg-body: #000000;
+  --bg-surface: #0a0a0a;
+  --bg-surface-raised: #141414;
+  --bg-card: #000000;
+
+  --border-color: #ffffff;
+  --border-color-hover: #ffff00;
+
+  --text-primary: #ffffff;
+  --text-secondary: #ffffff;
+  --text-muted: #cccccc;
+
+  --color-primary: #ffff00;
+  --color-primary-hover: #e6e600;
+  --color-primary-300: #ffff33;
+}
+
+/* 6. Sunset Gold Theme */
+[data-theme="sunset"] {
+  --color-primary: #f59e0b;
+  --color-primary-hover: #d97706;
+  --color-primary-300: #fbbf24;
+  --color-primary-light: rgba(245, 158, 11, 0.15);
+
+  --bg-body: #0f0b08;
+  --bg-surface: #1c130c;
+  --bg-surface-raised: #2a1c12;
+  --bg-card: rgba(28, 19, 12, 0.85);
+
+  --border-color: rgba(245, 158, 11, 0.2);
+  --border-color-hover: rgba(245, 158, 11, 0.5);
+}

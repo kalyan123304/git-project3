@@ -1,0 +1,19 @@
+[project]
+name = "nexusverse"
+version = "2.0.0"
+description = "NexusVerse Python Backend & Testing Suite"
+authors = [{ name = "Nexus Ecosystem Team", email = "engineering@nexusverse.io" }]
+dependencies = [
+    "fastapi>=0.110.0",
+    "uvicorn>=0.28.0",
+    "pydantic>=2.6.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "--verbose"

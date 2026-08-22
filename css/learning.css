@@ -1,0 +1,279 @@
+/* ==========================================================================
+   NEXUSVERSE - LEARNING PLATFORM & CODE PLAYGROUND STYLESHEET
+   ========================================================================== */
+
+/* Course Catalog Layout */
+.learning-catalog-header {
+  padding: var(--space-12) 0 var(--space-6) 0;
+  text-align: center;
+}
+
+.course-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-6);
+  margin-bottom: var(--space-8);
+}
+
+.course-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--space-6);
+}
+
+.course-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all var(--transition-normal);
+  backdrop-filter: var(--glass-backdrop);
+}
+
+.course-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-primary-400);
+  box-shadow: var(--shadow-xl), 0 0 20px rgba(99, 102, 241, 0.2);
+}
+
+.course-card-banner {
+  height: 160px;
+  position: relative;
+  background: linear-gradient(135deg, #1e1b4b 0%, #064e3b 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.course-banner-icon {
+  font-size: 3.5rem;
+}
+
+.course-card-body {
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  flex: 1;
+}
+
+.course-card-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+}
+
+.course-card-desc {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  line-height: var(--line-height-normal);
+  flex: 1;
+}
+
+.course-card-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* Lesson Player Split-Screen Layout */
+.lesson-player-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  height: calc(100vh - var(--navbar-height));
+  overflow: hidden;
+}
+
+.lesson-sidebar {
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.lesson-sidebar-header {
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.lesson-module-group {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.lesson-module-header {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  background: var(--bg-surface-raised);
+}
+
+.lesson-nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border-left: 3px solid transparent;
+}
+
+.lesson-nav-item:hover {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+}
+
+.lesson-nav-item.active {
+  background: var(--color-primary-light);
+  color: var(--color-primary-300);
+  border-left-color: var(--color-primary-500);
+  font-weight: var(--font-weight-semibold);
+}
+
+.lesson-nav-item.completed .lesson-check-icon {
+  color: var(--color-success);
+}
+
+/* Lesson Main Content Area */
+.lesson-content-area {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100%;
+  overflow: hidden;
+}
+
+.lesson-markdown-pane {
+  padding: var(--space-8);
+  overflow-y: auto;
+  background: var(--bg-body);
+  border-right: 1px solid var(--border-color);
+}
+
+.lesson-markdown-body {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+  color: var(--text-secondary);
+}
+
+.lesson-markdown-body h1, .lesson-markdown-body h2, .lesson-markdown-body h3 {
+  color: var(--text-primary);
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-3);
+}
+
+.lesson-markdown-body pre {
+  background: #06070c;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  overflow-x: auto;
+  margin: var(--space-4) 0;
+}
+
+.lesson-markdown-body code {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-secondary-300);
+}
+
+/* Interactive Live Code Sandbox */
+.lesson-code-sandbox {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #0d0f1b;
+}
+
+.sandbox-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-4);
+  background: var(--bg-surface-raised);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sandbox-tabs {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.sandbox-tab-btn {
+  padding: 0.35rem 0.75rem;
+  font-size: var(--font-size-xs);
+  font-family: var(--font-family-mono);
+  color: var(--text-muted);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+}
+
+.sandbox-tab-btn.active {
+  background: var(--bg-surface-active);
+  color: var(--text-primary);
+}
+
+.sandbox-editor-area {
+  flex: 1;
+  position: relative;
+}
+
+.code-editor-textarea {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  color: #f1f5f9;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  line-height: 1.6;
+  padding: var(--space-4);
+  resize: none;
+  outline: none;
+  tab-size: 2;
+}
+
+.sandbox-preview-pane {
+  height: 40%;
+  border-top: 2px solid var(--border-color-hover);
+  background: #ffffff;
+  position: relative;
+}
+
+.sandbox-preview-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Certificate Generator Canvas */
+.certificate-preview-card {
+  max-width: 800px;
+  margin: var(--space-8) auto;
+  background: var(--bg-surface);
+  border: 2px solid rgba(245, 158, 11, 0.4);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  box-shadow: 0 0 40px rgba(245, 158, 11, 0.2);
+  text-align: center;
+  position: relative;
+}
+
+.certificate-canvas {
+  width: 100%;
+  max-height: 500px;
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-6);
+}

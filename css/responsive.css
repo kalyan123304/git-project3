@@ -1,0 +1,123 @@
+/* ==========================================================================
+   NEXUSVERSE - RESPONSIVE DESIGN & MEDIA BREAKPOINTS
+   ========================================================================== */
+
+/* 1. Large Laptops & Desktops (< 1200px) */
+@media (max-width: 1200px) {
+  .footer-top-grid {
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  }
+  
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .community-layout {
+    grid-template-columns: 200px 1fr;
+  }
+  .community-layout > aside:last-child {
+    display: none;
+  }
+}
+
+/* 2. Tablets & Small Laptops (< 992px) */
+@media (max-width: 992px) {
+  :root {
+    --navbar-height: 64px;
+    --sidebar-width: 0px;
+  }
+
+  .navbar-nav, .navbar-search-btn {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: flex;
+  }
+
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-sidebar {
+    display: none;
+  }
+
+  .lesson-player-layout {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .lesson-content-area {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-top-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* 3. Mobile Devices & Small Tablets (< 768px) */
+@media (max-width: 768px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-cols-2, .grid-cols-3, .grid-cols-4, .grid-cols-6, .grid-cols-12 {
+    grid-template-columns: 1fr;
+  }
+
+  .col-span-1, .col-span-2, .col-span-3, .col-span-4, .col-span-6, .col-span-8, .col-span-9, .col-span-12 {
+    grid-column: span 1 / span 1;
+  }
+
+  .dashboard-hero-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--space-6);
+  }
+
+  .footer-top-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .community-layout {
+    grid-template-columns: 1fr;
+  }
+  .community-sidebar {
+    display: none;
+  }
+
+  .game-hud {
+    flex-direction: column;
+  }
+
+  .game-canvas-viewport {
+    height: 380px;
+  }
+}
+
+/* 4. Small Mobile Phones (< 480px) */
+@media (max-width: 480px) {
+  body {
+    font-size: var(--font-size-sm);
+  }
+
+  .btn-lg, .btn-xl {
+    padding: 0.65rem 1.25rem;
+    font-size: var(--font-size-sm);
+  }
+
+  .game-canvas-viewport {
+    height: 300px;
+  }
+
+  .modal-dialog {
+    padding: var(--space-4);
+  }
+}

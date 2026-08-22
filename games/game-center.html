@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arcade Center Hub - NEXUSVERSE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/games.css">
+  <link rel="stylesheet" href="../css/learning.css">
+  <link rel="stylesheet" href="../css/community.css">
+  <link rel="stylesheet" href="../css/profile.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/themes.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+  <header class="nexus-navbar">
+    <div class="container navbar-container">
+      <a href="../index.html" class="navbar-brand">
+        <div class="navbar-logo-icon">NX</div>
+        <span class="navbar-brand-text">NEXUSVERSE</span>
+        <span class="navbar-brand-badge">PRO</span>
+      </a>
+
+      <nav class="navbar-nav">
+        <div class="nav-item"><a href="../dashboard.html" class="nav-link "><span>📊</span> Dashboard</a></div>
+        <div class="nav-item"><a href="../learning/courses.html" class="nav-link "><span>📚</span> Courses</a></div>
+        <div class="nav-item"><a href="../games/game-center.html" class="nav-link active"><span>🎮</span> Arcade</a></div>
+        <div class="nav-item"><a href="../community.html" class="nav-link "><span>💬</span> Community</a></div>
+        <div class="nav-item"><a href="../leaderboard.html" class="nav-link "><span>🏆</span> Rankings</a></div>
+        <div class="nav-item"><a href="../achievements.html" class="nav-link "><span>🎖️</span> Badges</a></div>
+        <div class="nav-item"><a href="../pricing.html" class="nav-link "><span>💎</span> Pricing</a></div>
+      </nav>
+
+      <div class="navbar-actions">
+        <button class="navbar-search-btn" aria-label="Global Search">
+          <span>🔍</span>
+          <span>Search platform...</span>
+          <span class="search-shortcut-key">Ctrl+K</span>
+        </button>
+
+        <button class="navbar-action-btn" id="navbar-notif-btn" aria-label="Notifications">
+          <span>🔔</span>
+          <span class="notification-badge-count" id="navbar-notif-badge" style="display: none;">0</span>
+        </button>
+
+        <div class="notification-popover" id="navbar-notif-popover">
+          <div class="notif-header">
+            <span style="font-weight: bold; font-size: var(--font-size-sm);">Notifications</span>
+            <a href="../notifications.html" style="font-size: var(--font-size-xs);">View All</a>
+          </div>
+          <div class="notif-list">
+            <div class="notif-item unread">
+              <div style="font-size: 1.2rem;">⚡</div>
+              <div>
+                <div style="font-weight: 600; font-size: var(--font-size-xs);">Daily Quest Ready</div>
+                <div style="font-size: 0.7rem; color: var(--text-secondary);">Earn +150 XP today in speed typing!</div>
+              </div>
+            </div>
+          </div>
+          <div class="notif-footer">
+            <button class="btn btn-ghost btn-xs" onclick="NexusNotifications.markAllRead()">Mark All Read</button>
+          </div>
+        </div>
+
+        <a href="../profile.html" class="navbar-user-btn">
+          <img src="https://api.dicebear.com/7.x/bottts/svg?seed=NexusAlex" class="avatar avatar-xs user-avatar-img" alt="Avatar">
+          <span class="user-name-label">Alex Mercer</span>
+        </a>
+
+        <button class="mobile-menu-toggle" aria-label="Open Menu"><span>☰</span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer-overlay"></div>
+  <div class="mobile-drawer">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-6);">
+      <span class="navbar-brand-text" style="font-size: var(--font-size-lg); font-weight: bold;">NEXUS MENU</span>
+      <button class="btn btn-ghost btn-icon mobile-menu-close">&times;</button>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+      <a href="../dashboard.html" class="sidebar-link"><span>📊</span> Dashboard</a>
+      <a href="../learning/courses.html" class="sidebar-link"><span>📚</span> Courses</a>
+      <a href="../games/game-center.html" class="sidebar-link"><span>🎮</span> Game Center</a>
+      <a href="../community.html" class="sidebar-link"><span>💬</span> Community</a>
+      <a href="../leaderboard.html" class="sidebar-link"><span>🏆</span> Leaderboards</a>
+      <a href="../achievements.html" class="sidebar-link"><span>🎖️</span> Achievements</a>
+      <a href="../profile.html" class="sidebar-link"><span>👤</span> User Profile</a>
+      <a href="../settings.html" class="sidebar-link"><span>⚙️</span> Settings</a>
+      <a href="../pricing.html" class="sidebar-link"><span>💎</span> Upgrade Plan</a>
+      <a href="../about.html" class="sidebar-link"><span>ℹ️</span> About Us</a>
+      <a href="../contact.html" class="sidebar-link"><span>✉️</span> Support</a>
+    </div>
+  </div>
+
+  <main class="container" style="padding: var(--space-12) 0;">
+    <div class="game-hub-hero">
+      <span class="badge badge-secondary" style="margin-bottom: var(--space-2);">NEXUS ARCADE HQ</span>
+      <h1 style="font-size: var(--font-size-5xl); font-weight: 900; margin-bottom: var(--space-4);">7 Cybernetic Arcade Showdowns</h1>
+      <p style="font-size: var(--font-size-lg); color: var(--text-secondary); max-width: 650px; margin: 0 auto var(--space-8) auto;">
+        Challenge your reflexes, memory, problem-solving, and typing speed to climb the global rankings and unlock XP achievements.
+      </p>
+    </div>
+
+    <div class="game-card-grid">
+      <div class="game-card">
+        <div class="game-card-thumb" style="background: linear-gradient(135deg, #1e1b4b, #065f46);">
+          <div class="game-thumb-icon">🐍</div>
+          <span class="game-card-badge badge badge-success">Arcade Classic</span>
+        </div>
+        <div class="game-card-body">
+          <h3 class="game-card-title">Cyber Snake Arcade</h3>
+          <p class="game-card-desc">Navigate the grid, collect golden powerups, avoid self-collision, and ramp up your slithering speed.</p>
+          <div class="game-card-meta"><span>🎮 Canvas 60 FPS</span><span>⚡ Up to 500 XP</span></div>
+          <a href="snake-game.html" class="btn btn-primary btn-full" style="margin-top: var(--space-2);">Play Cyber Snake &rarr;</a>
+        </div>
+      </div>
+
+      <div class="game-card">
+        <div class="game-card-thumb" style="background: linear-gradient(135deg, #4c1d95, #831843);">
+          <div class="game-thumb-icon">🧠</div>
+          <span class="game-card-badge badge badge-purple">Brain Training</span>
+        </div>
+        <div class="game-card-body">
+          <h3 class="game-card-title">Neuro Match Memory</h3>
+          <p class="game-card-desc">Flip 3D cards, track synaptic patterns, build combo multipliers, and clear the grid in record time.</p>
+          <div class="game-card-meta"><span>✨ 3D CSS Flips</span><span>⚡ 250 XP</span></div>
+          <a href="memory-game.html" class="btn btn-primary btn-full" style="margin-top: var(--space-2);">Play Neuro Match &rarr;</a>
+        </div>
+      </div>
+
+      <div class="game-card">
+        <div class="game-card-thumb" style="background: linear-gradient(135deg, #0e7490, #1e3a8a);">
+          <div class="game-thumb-icon">🤖</div>
+          <span class="game-card-badge badge badge-secondary">AI Challenge</span>
+        </div>
+        <div class="game-card-body">
+          <h3 class="game-card-title">Quantum Tic-Tac-Toe</h3>
+          <p class="game-card-desc">Face an unbeatable Minimax decision tree AI or challenge a friend in 2-player local arcade mode.</p>
+          <div class="game-card-meta"><span>🧠 Minimax Algorithm</span><span>⚡ 350 XP</span></div>
+          <a href="tic-tac-toe.html" class="btn btn-primary btn-full" style="margin-top: var(--space-2);">Play vs Minimax AI &rarr;</a>
+        </div>
+      </div>
+
+      <div class="game-card">
+        <div class="game-card-thumb" style="background: linear-gradient(135deg, #78350f, #14532d);">
+          <div class="game-thumb-icon">⌨️</div>
+          <span class="game-card-badge badge badge-warning">Skill Builder</span>
+        </div>
+        <div class="game-card-body">
+          <h3 class="game-card-title">Developer Speed Typing</h3>
+          <p class="game-card-desc">Type real programming algorithms in JS and Python with character-by-character validation, accuracy, and WPM meters.</p>
+          <div class="game-card-meta"><span>🎯 Live WPM / Accuracy</span><span>⚡ 300 XP</span></div>
+          <a href="typing-game.html" class="btn btn-primary btn-full" style="margin-top: var(--space-2);">Start Typing Test &rarr;</a>
+        </div>
+      </div>
+
+      <div class="game-card">
+        <div class="game-card-thumb" style="background: linear-gradient(135deg, #881337, #312e81);">
+          <div class="game-thumb-icon">❓</div>
+          <span class="game-card-badge badge badge-pink">Trivia Battle</span>
+        </div>
+        <div class="game-card-body">
+          <h3 class="game-card-title">Code Trivia Showdown</h3>
+          <p class="game-card-desc">Answer timed questions from 500+ technical trivia bank covering Web Dev, Python, DSA, SQL, and Architecture.</p>
+          <div class="game-card-meta"><span>⏱ 15s Timer per Round</span><span>⚡ 400 XP</span></div>
+          <a href="quiz-game.html" class="btn btn-primary btn-full" style="margin-top: var(--space-2);">Start Trivia Quiz &rarr;</a>
+        </div>
+      </div>
+
+      <div class="game-card">
+        <div class="game-card-thumb" style="background: linear-gradient(135deg, #134e4a, #3b0764);">
+          <div class="game-thumb-icon">🧩</div>
+          <span class="game-card-badge badge badge-primary">Logic Puzzle</span>
+        </div>
+        <div class="game-card-body">
+          <h3 class="game-card-title">15-Tile Sliding Puzzle</h3>
+          <p class="game-card-desc">Slide numbered tiles into numerical order using parity-verified solvable shuffles and optimal path logic.</p>
+          <div class="game-card-meta"><span>📐 Mathematical Solvability</span><span>⚡ 300 XP</span></div>
+          <a href="puzzle-game.html" class="btn btn-primary btn-full" style="margin-top: var(--space-2);">Solve 15-Puzzle &rarr;</a>
+        </div>
+      </div>
+
+      <div class="game-card">
+        <div class="game-card-thumb" style="background: linear-gradient(135deg, #1e293b, #0f766e);">
+          <div class="game-thumb-icon">🔢</div>
+          <span class="game-card-badge badge badge-secondary">Proximity Radar</span>
+        </div>
+        <div class="game-card-body">
+          <h3 class="game-card-title">High-Low Number Radar</h3>
+          <p class="game-card-desc">Guess the mystery number with real-time Hot/Cold proximity heat indicators and binary search advisors.</p>
+          <div class="game-card-meta"><span>🔥 Proximity Heat Radar</span><span>⚡ 200 XP</span></div>
+          <a href="number-game.html" class="btn btn-primary btn-full" style="margin-top: var(--space-2);">Guess Mystery Number &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="nexus-footer">
+    <div class="container">
+      <div class="footer-top-grid">
+        <div class="footer-brand-col">
+          <a href="../index.html" class="navbar-brand">
+            <div class="navbar-logo-icon">NX</div>
+            <span class="navbar-brand-text">NEXUSVERSE</span>
+          </a>
+          <p class="footer-brand-desc">
+            The next-generation digital learning, arcade gaming, and developer community platform powered by pure modern web architecture.
+          </p>
+          <div class="footer-social-links">
+            <a href="#" class="footer-social-btn" aria-label="GitHub">💻</a>
+            <a href="#" class="footer-social-btn" aria-label="Discord">💬</a>
+            <a href="#" class="footer-social-btn" aria-label="Twitter">🐦</a>
+            <a href="#" class="footer-social-btn" aria-label="LinkedIn">🔗</a>
+          </div>
+          <div class="system-status-pill">
+            <div class="status-dot"></div>
+            <span>All Systems Operational (100% Uptime)</span>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Platform</h4>
+          <div class="footer-link-list">
+            <a href="../dashboard.html" class="footer-link">Command Center</a>
+            <a href="../leaderboard.html" class="footer-link">Global Rankings</a>
+            <a href="../achievements.html" class="footer-link">100 Achievements</a>
+            <a href="../pricing.html" class="footer-link">Pricing Plans</a>
+            <a href="../notifications.html" class="footer-link">Notifications</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Learning</h4>
+          <div class="footer-link-list">
+            <a href="../learning/courses.html" class="footer-link">Course Catalog</a>
+            <a href="../learning/lessons.html" class="footer-link">Code Sandbox</a>
+            <a href="../learning/quizzes.html" class="footer-link">Skill Quizzes</a>
+            <a href="../learning/certificates.html" class="footer-link">Certificates</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Arcade Hub</h4>
+          <div class="footer-link-list">
+            <a href="../games/snake-game.html" class="footer-link">Cyber Snake</a>
+            <a href="../games/memory-game.html" class="footer-link">Neuro Match</a>
+            <a href="../games/tic-tac-toe.html" class="footer-link">Quantum Tic-Tac-Toe</a>
+            <a href="../games/typing-game.html" class="footer-link">Speed Typing</a>
+            <a href="../games/quiz-game.html" class="footer-link">Trivia Showdown</a>
+            <a href="../games/puzzle-game.html" class="footer-link">15-Tile Puzzle</a>
+            <a href="../games/number-game.html" class="footer-link">Number Radar</a>
+          </div>
+        </div>
+
+        <div class="footer-newsletter-col">
+          <h4 class="footer-col-title">Stay Connected</h4>
+          <p class="footer-newsletter-text">Subscribe to receive weekly algorithm challenges, game updates, and community highlights.</p>
+          <form class="footer-newsletter-form" onsubmit="event.preventDefault(); NexusNotifications.success('Subscribed!', 'Welcome to the Nexus weekly dispatch.'); this.reset();">
+            <input type="email" class="form-control" placeholder="developer@domain.io" required>
+            <button type="submit" class="btn btn-primary btn-sm">Subscribe &rarr;</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-copyright">
+          &copy; 2026 NexusVerse Ecosystem Inc. Built with Pure HTML5, CSS3 & Vanilla JavaScript. All Rights Reserved.
+        </div>
+        <div class="footer-legal-links">
+          <a href="../about.html" class="footer-legal-link">About</a>
+          <a href="../contact.html" class="footer-legal-link">Contact</a>
+          <a href="../faq.html" class="footer-legal-link">FAQ</a>
+          <a href="../privacy.html" class="footer-legal-link">Privacy Policy</a>
+          <a href="../terms.html" class="footer-legal-link">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/audio.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/database.js"></script>
+  <script src="../js/validation.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/animations.js"></script>
+  <script src="../js/charts.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/router.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/data/achievements-data.js"></script>
+  <script src="../js/data/courses-data.js"></script>
+  <script src="../js/data/quiz-questions.js"></script>
+  <script src="../js/data/typing-passages.js"></script>
+  <script src="../js/data/community-data.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

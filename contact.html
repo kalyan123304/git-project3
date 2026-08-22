@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact & Support - NexusVerse - NEXUSVERSE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/games.css">
+  <link rel="stylesheet" href="css/learning.css">
+  <link rel="stylesheet" href="css/community.css">
+  <link rel="stylesheet" href="css/profile.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <header class="nexus-navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="navbar-brand">
+        <div class="navbar-logo-icon">NX</div>
+        <span class="navbar-brand-text">NEXUSVERSE</span>
+        <span class="navbar-brand-badge">PRO</span>
+      </a>
+
+      <nav class="navbar-nav">
+        <div class="nav-item"><a href="dashboard.html" class="nav-link "><span>📊</span> Dashboard</a></div>
+        <div class="nav-item"><a href="learning/courses.html" class="nav-link "><span>📚</span> Courses</a></div>
+        <div class="nav-item"><a href="games/game-center.html" class="nav-link "><span>🎮</span> Arcade</a></div>
+        <div class="nav-item"><a href="community.html" class="nav-link "><span>💬</span> Community</a></div>
+        <div class="nav-item"><a href="leaderboard.html" class="nav-link "><span>🏆</span> Rankings</a></div>
+        <div class="nav-item"><a href="achievements.html" class="nav-link "><span>🎖️</span> Badges</a></div>
+        <div class="nav-item"><a href="pricing.html" class="nav-link "><span>💎</span> Pricing</a></div>
+      </nav>
+
+      <div class="navbar-actions">
+        <button class="navbar-search-btn" aria-label="Global Search">
+          <span>🔍</span>
+          <span>Search platform...</span>
+          <span class="search-shortcut-key">Ctrl+K</span>
+        </button>
+
+        <button class="navbar-action-btn" id="navbar-notif-btn" aria-label="Notifications">
+          <span>🔔</span>
+          <span class="notification-badge-count" id="navbar-notif-badge" style="display: none;">0</span>
+        </button>
+
+        <div class="notification-popover" id="navbar-notif-popover">
+          <div class="notif-header">
+            <span style="font-weight: bold; font-size: var(--font-size-sm);">Notifications</span>
+            <a href="notifications.html" style="font-size: var(--font-size-xs);">View All</a>
+          </div>
+          <div class="notif-list">
+            <div class="notif-item unread">
+              <div style="font-size: 1.2rem;">⚡</div>
+              <div>
+                <div style="font-weight: 600; font-size: var(--font-size-xs);">Daily Quest Ready</div>
+                <div style="font-size: 0.7rem; color: var(--text-secondary);">Earn +150 XP today in speed typing!</div>
+              </div>
+            </div>
+          </div>
+          <div class="notif-footer">
+            <button class="btn btn-ghost btn-xs" onclick="NexusNotifications.markAllRead()">Mark All Read</button>
+          </div>
+        </div>
+
+        <a href="profile.html" class="navbar-user-btn">
+          <img src="https://api.dicebear.com/7.x/bottts/svg?seed=NexusAlex" class="avatar avatar-xs user-avatar-img" alt="Avatar">
+          <span class="user-name-label">Alex Mercer</span>
+        </a>
+
+        <button class="mobile-menu-toggle" aria-label="Open Menu"><span>☰</span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer-overlay"></div>
+  <div class="mobile-drawer">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-6);">
+      <span class="navbar-brand-text" style="font-size: var(--font-size-lg); font-weight: bold;">NEXUS MENU</span>
+      <button class="btn btn-ghost btn-icon mobile-menu-close">&times;</button>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+      <a href="dashboard.html" class="sidebar-link"><span>📊</span> Dashboard</a>
+      <a href="learning/courses.html" class="sidebar-link"><span>📚</span> Courses</a>
+      <a href="games/game-center.html" class="sidebar-link"><span>🎮</span> Game Center</a>
+      <a href="community.html" class="sidebar-link"><span>💬</span> Community</a>
+      <a href="leaderboard.html" class="sidebar-link"><span>🏆</span> Leaderboards</a>
+      <a href="achievements.html" class="sidebar-link"><span>🎖️</span> Achievements</a>
+      <a href="profile.html" class="sidebar-link"><span>👤</span> User Profile</a>
+      <a href="settings.html" class="sidebar-link"><span>⚙️</span> Settings</a>
+      <a href="pricing.html" class="sidebar-link"><span>💎</span> Upgrade Plan</a>
+      <a href="about.html" class="sidebar-link"><span>ℹ️</span> About Us</a>
+      <a href="contact.html" class="sidebar-link"><span>✉️</span> Support</a>
+    </div>
+  </div>
+
+  <main class="container" style="padding: var(--space-16) 0;">
+    <div style="text-align: center; max-width: 700px; margin: 0 auto var(--space-12) auto;">
+      <h1 style="font-size: var(--font-size-4xl); font-weight: 900; margin-bottom: var(--space-2);">Get in Touch with Nexus Support</h1>
+      <p style="color: var(--text-secondary);">Have questions about course certifications, billing, or feature suggestions? Our engineering team is here to help.</p>
+    </div>
+
+    <div class="grid grid-cols-2" style="max-width: 1000px; margin: 0 auto;">
+      <div class="card" style="padding: var(--space-8);">
+        <h3 class="card-title" style="margin-bottom: var(--space-6);">Send us a Message</h3>
+        <form id="contact-form" onsubmit="event.preventDefault(); NexusNotifications.success('Message Dispatched!', 'We have received your ticket and will respond within 2 hours.'); this.reset();">
+          <div class="form-group">
+            <label class="form-label form-label-required">Full Name</label>
+            <input type="text" class="form-control" placeholder="Alex Mercer" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label form-label-required">Email Address</label>
+            <input type="email" class="form-control" placeholder="alex@nexusverse.io" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label form-label-required">Inquiry Category</label>
+            <select class="form-control" required>
+              <option value="">Select Category</option>
+              <option value="courses">Course Curriculum & Certificates</option>
+              <option value="arcade">Arcade High Scores & Bugs</option>
+              <option value="billing">Pro Subscription & Billing</option>
+              <option value="partnership">Enterprise & Partnerships</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label form-label-required">Message</label>
+            <textarea class="form-control" rows="5" placeholder="How can we assist you today?" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Dispatch Ticket &rarr;</button>
+        </form>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: var(--space-6);">
+        <div class="card">
+          <h4 style="font-weight: bold; color: var(--text-primary); margin-bottom: var(--space-2);">💬 Simulated Live Chat</h4>
+          <p style="font-size: var(--font-size-sm); color: var(--text-secondary);">Live support agents are currently active online.</p>
+          <button class="btn btn-secondary btn-sm" onclick="NexusNotifications.info('Live Chat', 'Connecting you to Nexus Support AI Assistant...');">Start Live Session</button>
+        </div>
+        <div class="card">
+          <h4 style="font-weight: bold; color: var(--text-primary); margin-bottom: var(--space-2);">📍 Global Headquarters</h4>
+          <p style="font-size: var(--font-size-sm); color: var(--text-secondary);">Nexus Ecosystem Labs, 100 Innovation Way, Cyber District, San Francisco, CA 94107</p>
+        </div>
+        <div class="card">
+          <h4 style="font-weight: bold; color: var(--text-primary); margin-bottom: var(--space-2);">⚡ Direct Channels</h4>
+          <p style="font-size: var(--font-size-sm); color: var(--text-secondary);">Email: support@nexusverse.io<br>Discord: discord.gg/nexusverse<br>Twitter: @NexusVerseHQ</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="nexus-footer">
+    <div class="container">
+      <div class="footer-top-grid">
+        <div class="footer-brand-col">
+          <a href="index.html" class="navbar-brand">
+            <div class="navbar-logo-icon">NX</div>
+            <span class="navbar-brand-text">NEXUSVERSE</span>
+          </a>
+          <p class="footer-brand-desc">
+            The next-generation digital learning, arcade gaming, and developer community platform powered by pure modern web architecture.
+          </p>
+          <div class="footer-social-links">
+            <a href="#" class="footer-social-btn" aria-label="GitHub">💻</a>
+            <a href="#" class="footer-social-btn" aria-label="Discord">💬</a>
+            <a href="#" class="footer-social-btn" aria-label="Twitter">🐦</a>
+            <a href="#" class="footer-social-btn" aria-label="LinkedIn">🔗</a>
+          </div>
+          <div class="system-status-pill">
+            <div class="status-dot"></div>
+            <span>All Systems Operational (100% Uptime)</span>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Platform</h4>
+          <div class="footer-link-list">
+            <a href="dashboard.html" class="footer-link">Command Center</a>
+            <a href="leaderboard.html" class="footer-link">Global Rankings</a>
+            <a href="achievements.html" class="footer-link">100 Achievements</a>
+            <a href="pricing.html" class="footer-link">Pricing Plans</a>
+            <a href="notifications.html" class="footer-link">Notifications</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Learning</h4>
+          <div class="footer-link-list">
+            <a href="learning/courses.html" class="footer-link">Course Catalog</a>
+            <a href="learning/lessons.html" class="footer-link">Code Sandbox</a>
+            <a href="learning/quizzes.html" class="footer-link">Skill Quizzes</a>
+            <a href="learning/certificates.html" class="footer-link">Certificates</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Arcade Hub</h4>
+          <div class="footer-link-list">
+            <a href="games/snake-game.html" class="footer-link">Cyber Snake</a>
+            <a href="games/memory-game.html" class="footer-link">Neuro Match</a>
+            <a href="games/tic-tac-toe.html" class="footer-link">Quantum Tic-Tac-Toe</a>
+            <a href="games/typing-game.html" class="footer-link">Speed Typing</a>
+            <a href="games/quiz-game.html" class="footer-link">Trivia Showdown</a>
+            <a href="games/puzzle-game.html" class="footer-link">15-Tile Puzzle</a>
+            <a href="games/number-game.html" class="footer-link">Number Radar</a>
+          </div>
+        </div>
+
+        <div class="footer-newsletter-col">
+          <h4 class="footer-col-title">Stay Connected</h4>
+          <p class="footer-newsletter-text">Subscribe to receive weekly algorithm challenges, game updates, and community highlights.</p>
+          <form class="footer-newsletter-form" onsubmit="event.preventDefault(); NexusNotifications.success('Subscribed!', 'Welcome to the Nexus weekly dispatch.'); this.reset();">
+            <input type="email" class="form-control" placeholder="developer@domain.io" required>
+            <button type="submit" class="btn btn-primary btn-sm">Subscribe &rarr;</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-copyright">
+          &copy; 2026 NexusVerse Ecosystem Inc. Built with Pure HTML5, CSS3 & Vanilla JavaScript. All Rights Reserved.
+        </div>
+        <div class="footer-legal-links">
+          <a href="about.html" class="footer-legal-link">About</a>
+          <a href="contact.html" class="footer-legal-link">Contact</a>
+          <a href="faq.html" class="footer-legal-link">FAQ</a>
+          <a href="privacy.html" class="footer-legal-link">Privacy Policy</a>
+          <a href="terms.html" class="footer-legal-link">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/data/achievements-data.js"></script>
+  <script src="js/data/courses-data.js"></script>
+  <script src="js/data/quiz-questions.js"></script>
+  <script src="js/data/typing-passages.js"></script>
+  <script src="js/data/community-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
