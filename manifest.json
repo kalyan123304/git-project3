@@ -1,0 +1,42 @@
+{
+  "name": "NexusVerse - Digital Learning & Arcade Platform",
+  "short_name": "NexusVerse",
+  "description": "Enterprise-grade digital education, arcade gaming, and developer collaboration platform.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0a0b10",
+  "theme_color": "#6366f1",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Arcade Games",
+      "url": "/games.html",
+      "description": "Play cyber retro arcade games"
+    },
+    {
+      "name": "Course Masterclasses",
+      "url": "/learning.html",
+      "description": "Access full-stack developer courses"
+    },
+    {
+      "name": "Developer Dashboard",
+      "url": "/dashboard.html",
+      "description": "View progress telemetry and XP"
+    }
+  ],
+  "categories": ["education", "games", "productivity", "developer-tools"]
+}
