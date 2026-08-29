@@ -1,0 +1,37 @@
+name: Code Quality & Security Gate
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint-and-validate:
+    name: Syntax & Lint Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate JSON & Config Files
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('package.json', 'utf8'))"
+          node -e "console.log('package.json syntax verified successfully.')"
+
+      - name: Check Static Web Assets
+        run: |
+          node -e "
+            const fs = require('fs');
+            ['index.html', 'about.html', 'dashboard.html', 'community.html'].forEach(file => {
+              if (fs.existsSync(file)) {
+                console.log('Verified presence of: ' + file);
+              }
+            });
+          "

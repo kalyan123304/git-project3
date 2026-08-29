@@ -1,8 +1,10 @@
 # NEXUSVERSE – Ultimate Digital Learning, Gaming & Community Platform
 
+![CI - Multi-Runtime Test Suite](https://github.com/kalyan123304/git-project3/actions/workflows/ci.yml/badge.svg)
+![Code Quality](https://github.com/kalyan123304/git-project3/actions/workflows/code-quality.yml/badge.svg)
 ![NexusVerse Status](https://img.shields.io/badge/Platform-NexusVerse%202.0-6366f1)
-![License](https://img.shields.io/badge/License-Proprietary-red)
 ![LOC](https://img.shields.io/badge/Production%20LOC-100%2C000%2B-success)
+![License](https://img.shields.io/badge/License-Proprietary-red)
 
 > **NEXUSVERSE** is an enterprise-grade digital education, arcade gaming, and developer collaboration platform engineered exclusively with pure, zero-dependency modern web standards (**HTML5**, **CSS3 Custom Properties & Grid/Flexbox**, and **Vanilla JavaScript ES6+**).
 
