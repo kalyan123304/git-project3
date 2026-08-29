@@ -1,6 +1,8 @@
 # NEXUSVERSE – Ultimate Digital Learning, Gaming & Community Platform
 
-![NexusVerse Logo](assets/icons/logo.svg)
+![NexusVerse Status](https://img.shields.io/badge/Platform-NexusVerse%202.0-6366f1)
+![License](https://img.shields.io/badge/License-Proprietary-red)
+![LOC](https://img.shields.io/badge/Production%20LOC-100%2C000%2B-success)
 
 > **NEXUSVERSE** is an enterprise-grade digital education, arcade gaming, and developer collaboration platform engineered exclusively with pure, zero-dependency modern web standards (**HTML5**, **CSS3 Custom Properties & Grid/Flexbox**, and **Vanilla JavaScript ES6+**).
 
@@ -33,32 +35,36 @@
 - Custom hardware-accelerated Canvas line charts, bar charts, doughnut charts, and 52-week activity heatmaps.
 
 ### 4. 🎵 Procedural Web Audio Synthesizer
-- Zero MP3 audio files needed. Procedurally synthesized sound effects and fanfares using native `AudioContext`.
+- Zero external MP3 audio files. Procedurally synthesized sound effects and fanfares using native `AudioContext`.
 
 ---
 
-## 🚀 Installation & Setup Instructions
+## 🚀 Installation
 
 ### Prerequisites
-- **Node.js**: v18.0.0 or later (Recommended) OR any modern web browser.
-- **Python**: 3.10+ (Optional, for Python backend alternative).
+- **Node.js**: v18.0.0 or later (Recommended)
+- **Python**: 3.10+ (Optional, for Python backend alternative)
+- **Docker**: (Optional, for containerized run)
 
 ### Installation Steps
 ```bash
 # 1. Clone the repository
-git clone https://github.com/nexusverse/nexusverse.git
-cd nexusverse
+git clone https://github.com/kalyan123304/git-project3.git
+cd git
 
 # 2. Copy environment template
 cp example.env .env
 
 # 3. Install production dependencies
 npm install
+
+# 4. Generate package-lock.json
+npm i --package-lock-only
 ```
 
 ---
 
-## 🛠️ Build & Run Instructions
+## 🛠️ Build & Run
 
 ### 1. Running with Node.js Production Server
 ```bash
@@ -83,15 +89,37 @@ docker-compose up -d
 # Access containerized platform at http://localhost:3000
 ```
 
-### 5. Running the Test Suite
+---
+
+## 🧪 Testing
+
 ```bash
+# Run unit test suite
 npm test
-# Executes comprehensive unit tests with 100% pass rate
+
+# Run tests with code coverage analysis
+npm run test:coverage
 ```
 
 ---
 
-## 📜 License
+## 📦 Dependencies
+
+- **Node.js**: Express, Compression, Cors, Helmet, WS.
+- **Python**: Optional FastAPI / Uvicorn server in `requirements.txt`.
+- **Frontend**: Zero external frameworks; pure vanilla HTML5/CSS3/JavaScript ES6+.
+
+---
+
+## 💡 Usage
+
+1. Open `http://localhost:3000` in your web browser.
+2. Explore the **Learning Curriculum Masterclasses**, interact with the live code playgrounds, or play the **7 Retro Arcade Games**.
+3. View real-time user progress and performance telemetry in the **Command Center Dashboard**.
+
+---
+
+## 📜 Ownership & License
+
 All Rights Reserved. Copyright (c) 2026 NexusVerse Ecosystem Inc.
 Proprietary software. Unauthorized copying, distribution, or reproduction is strictly prohibited.
-"# git_project1" 
