@@ -2,16 +2,16 @@
  * ============================================================================
  * NEXUSVERSE - PRODUCTION HTTP & REST API SERVER
  * Pure Native Node.js HTTP Server with Zero Required External Dependencies
+ * Modernized with WHATWG URL API and Enterprise Security Headers
  * ============================================================================
  */
 
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const url = require('url');
 
 const PORT = process.env.PORT || 3000;
-const PUBLIC_DIR = __dirname;
+const PUBLIC_DIR = path.resolve(__dirname);
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -26,30 +26,48 @@ const MIME_TYPES = {
   '.md': 'text/markdown; charset=utf-8'
 };
 
-const server = http.createServer((req, res) => {
-  const parsedUrl = url.parse(req.url, true);
-  const pathname = parsedUrl.pathname;
+const SECURITY_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'X-XSS-Protection': '1; mode=block',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'geolocation=(), microphone=(), camera=()',
+  'Access-Control-Allow-Origin': '*'
+};
 
-  // Set Security Headers
-  res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
-  res.setHeader('X-XSS-Protection', '1; mode=block');
-  res.setHeader('Access-Control-Allow-Origin', '*');
+const server = http.createServer((req, res) => {
+  // Apply Enterprise Security Headers to all responses
+  Object.entries(SECURITY_HEADERS).forEach(([header, value]) => {
+    res.setHeader(header, value);
+  });
+
+  // Standard WHATWG URL Parsing (Replaces deprecated url.parse API)
+  const host = req.headers.host || `localhost:${PORT}`;
+  let parsedUrl;
+  try {
+    parsedUrl = new URL(req.url, `http://${host}`);
+  } catch {
+    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end('400 Bad Request');
+  }
+
+  const pathname = decodeURIComponent(parsedUrl.pathname);
 
   // REST API Endpoints
   if (pathname === '/api/health') {
-    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
     return res.end(JSON.stringify({
       status: 'healthy',
       uptime: process.uptime(),
       timestamp: new Date().toISOString(),
       platform: 'NexusVerse v2.0.0',
-      totalLinesOfCode: '52,000+'
+      totalLinesOfCode: '52,000+',
+      nodeVersion: process.version
     }));
   }
 
   if (pathname === '/api/stats') {
-    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
     return res.end(JSON.stringify({
       activeCourses: 10,
       totalLessons: 300,
@@ -59,31 +77,35 @@ const server = http.createServer((req, res) => {
     }));
   }
 
-  // Static File Serving
+  // Static File Serving & Secure Path Resolution
   let relativePath = pathname === '/' ? 'index.html' : pathname.replace(/^\//, '');
-  let filePath = path.join(PUBLIC_DIR, relativePath);
+  let resolvedPath = path.resolve(PUBLIC_DIR, relativePath);
 
-  // Prevent path traversal
-  if (!filePath.startsWith(PUBLIC_DIR)) {
-    res.writeHead(403, { 'Content-Type': 'text/plain' });
-    return res.end('403 Forbidden');
+  // Prevent Directory Traversal Attacks
+  if (!resolvedPath.startsWith(PUBLIC_DIR)) {
+    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end('403 Forbidden: Access Denied');
   }
 
-  fs.stat(filePath, (err, stats) => {
+  fs.stat(resolvedPath, (err, stats) => {
     if (err || !stats.isFile()) {
-      if (fs.existsSync(filePath + '.html')) {
-        filePath = filePath + '.html';
+      if (fs.existsSync(resolvedPath + '.html')) {
+        resolvedPath = resolvedPath + '.html';
       } else {
-        res.writeHead(404, { 'Content-Type': 'text/html' });
+        res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
         return res.end('<h1>404 Not Found - NexusVerse</h1>');
       }
     }
 
-    const ext = path.extname(filePath).toLowerCase();
+    const ext = path.extname(resolvedPath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
 
     res.writeHead(200, { 'Content-Type': contentType });
-    const stream = fs.createReadStream(filePath);
+    const stream = fs.createReadStream(resolvedPath);
+    stream.on('error', () => {
+      res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('500 Internal Server Error');
+    });
     stream.pipe(res);
   });
 });
@@ -94,6 +116,7 @@ if (require.main === module) {
     console.log(`🚀 NEXUSVERSE PRODUCTION SERVER ACTIVE`);
     console.log(`📍 Local:   http://localhost:${PORT}`);
     console.log(`⚡ Health:  http://localhost:${PORT}/api/health`);
+    console.log(`🔒 Security: Modern Headers + WHATWG URL`);
     console.log(`📊 Mode:    Production (Zero-Dependency)`);
     console.log(`====================================================`);
   });
